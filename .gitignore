@@ -1,0 +1,8 @@
+/bin/
+*.test
+*.out
+.env
+.env.*
+# Keys are generated at run time and never written. These stop an accident.
+*.key
+*.pem
