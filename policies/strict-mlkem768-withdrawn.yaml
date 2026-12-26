@@ -1,0 +1,6 @@
+# Hybrid only, after ML-KEM-768 is withdrawn.
+version: 1
+groups: [SecP384r1MLKEM1024]
+forbidden: [X25519MLKEM768, SecP256r1MLKEM768]
+require_hybrid: true
+min_tls: "1.3"

@@ -25,6 +25,9 @@ const usage = `usage:
                        a policy file as the backend's own settings, and what it cannot express
   swapbench matrix --server-policy P --client-policy P [--repeat 5] [--out FILE]
                        every client stack against every server stack, on 127.0.0.1
+  swapbench drill --from OLD --to NEW [--from OLD --to NEW ...] [--repeat 5] [--json FILE] [--md FILE]
+                       every step of the rollout from OLD to NEW; exit 1 if the last step
+                       still uses a group NEW forbids
   swapbench --version
 
 SWAPBENCH_NODE is the Node binary of the openssl backend (default /usr/bin/node).
@@ -54,6 +57,8 @@ func run(ctx context.Context, args []string, getenv func(string) string, stdout,
 		return compilePolicy(args[1:], stdout, stderr)
 	case "matrix":
 		return matrix(ctx, args[1:], getenv, stdout, stderr)
+	case "drill":
+		return drillCommand(ctx, args[1:], getenv, stdout, stderr)
 	case "--version", "version":
 		fmt.Fprintln(stdout, version)
 		return 0

@@ -1,0 +1,6 @@
+# Hybrid only: a connection that cannot be hybrid must fail.
+version: 1
+groups: [X25519MLKEM768]
+forbidden: []
+require_hybrid: true
+min_tls: "1.3"

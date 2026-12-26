@@ -1,0 +1,8 @@
+{
+  "backend": "openssl",
+  "settings": {
+    "ecdhCurve": "SecP384r1MLKEM1024",
+    "minVersion": "TLSv1.3"
+  },
+  "unexpressible": []
+}

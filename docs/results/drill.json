@@ -1,0 +1,2096 @@
+{
+  "date": "2026-12-26",
+  "versions": {
+    "go": "go1.27.3",
+    "node": "v24.24.0",
+    "openssl": "3.5.10",
+    "os": "linux/amd64"
+  },
+  "repeat": 5,
+  "drills": [
+    {
+      "label": "permissive",
+      "policies": {
+        "new": {
+          "name": "mlkem768-withdrawn",
+          "groups": [
+            "SecP384r1MLKEM1024",
+            "X25519"
+          ],
+          "forbidden": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768"
+          ],
+          "require_hybrid": false,
+          "min_tls": "1.3"
+        },
+        "old": {
+          "name": "baseline",
+          "groups": [
+            "X25519MLKEM768",
+            "X25519"
+          ],
+          "forbidden": [],
+          "require_hybrid": false,
+          "min_tls": "1.3"
+        }
+      },
+      "stages": [
+        {
+          "name": "before",
+          "servers": "old",
+          "clients": "old",
+          "tally": {
+            "pairings": 4,
+            "working": 4,
+            "hybrid": 4,
+            "silently_classical": 0,
+            "broken": 0,
+            "unstable": 0,
+            "withdrawn_group_used": 4
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1521,
+                "server_to_client_bytes": 1801,
+                "duration_ms": 0.792
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.076,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 1802
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.863,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.747,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.661,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.792,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 1801
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1537,
+                "server_to_client_bytes": 1817,
+                "duration_ms": 1.35
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.848,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.35,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.812,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 1816
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.324,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.261,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 1817
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1467,
+                "server_to_client_bytes": 1801,
+                "duration_ms": 3.042949
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 8.374314,
+                  "client_to_server_bytes": 1467,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.309881,
+                  "client_to_server_bytes": 1467,
+                  "server_to_client_bytes": 1802
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.946273,
+                  "client_to_server_bytes": 1467,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.450587,
+                  "client_to_server_bytes": 1467,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.042949,
+                  "client_to_server_bytes": 1467,
+                  "server_to_client_bytes": 1800
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1483,
+                "server_to_client_bytes": 1817,
+                "duration_ms": 3.629864
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.5623,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 4.130854,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.136306,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.710562,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.629864,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1817
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "servers-first",
+          "servers": "new",
+          "clients": "old",
+          "tally": {
+            "pairings": 4,
+            "working": 4,
+            "hybrid": 0,
+            "silently_classical": 4,
+            "broken": 0,
+            "unstable": 0,
+            "withdrawn_group_used": 0
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 1521,
+                "server_to_client_bytes": 714,
+                "duration_ms": 1.517
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.453,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 714
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.391,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 713
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.517,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 712
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.953,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 714
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.643,
+                  "client_to_server_bytes": 1521,
+                  "server_to_client_bytes": 714
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 1537,
+                "server_to_client_bytes": 739,
+                "duration_ms": 1.489
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.457,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 738
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.172,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 739
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.489,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 739
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.582,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 739
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.5,
+                  "client_to_server_bytes": 1537,
+                  "server_to_client_bytes": 738
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 1686,
+                "server_to_client_bytes": 806,
+                "duration_ms": 3.247252
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.280129,
+                  "client_to_server_bytes": 1686,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.231374,
+                  "client_to_server_bytes": 1686,
+                  "server_to_client_bytes": 805
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.545838,
+                  "client_to_server_bytes": 1686,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.247252,
+                  "client_to_server_bytes": 1686,
+                  "server_to_client_bytes": 805
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.317397,
+                  "client_to_server_bytes": 1686,
+                  "server_to_client_bytes": 806
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 1702,
+                "server_to_client_bytes": 832,
+                "duration_ms": 3.334584
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.824186,
+                  "client_to_server_bytes": 1702,
+                  "server_to_client_bytes": 832
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.334584,
+                  "client_to_server_bytes": 1702,
+                  "server_to_client_bytes": 831
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.932297,
+                  "client_to_server_bytes": 1702,
+                  "server_to_client_bytes": 833
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.245693,
+                  "client_to_server_bytes": 1702,
+                  "server_to_client_bytes": 831
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.61322,
+                  "client_to_server_bytes": 1702,
+                  "server_to_client_bytes": 832
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "clients-first",
+          "servers": "old",
+          "clients": "new",
+          "tally": {
+            "pairings": 4,
+            "working": 4,
+            "hybrid": 0,
+            "silently_classical": 4,
+            "broken": 0,
+            "unstable": 0,
+            "withdrawn_group_used": 0
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 2171,
+                "server_to_client_bytes": 807,
+                "duration_ms": 1.823
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 4.544,
+                  "client_to_server_bytes": 2171,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.706,
+                  "client_to_server_bytes": 2171,
+                  "server_to_client_bytes": 807
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.823,
+                  "client_to_server_bytes": 2171,
+                  "server_to_client_bytes": 807
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.827,
+                  "client_to_server_bytes": 2171,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.804,
+                  "client_to_server_bytes": 2171,
+                  "server_to_client_bytes": 807
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 2187,
+                "server_to_client_bytes": 832,
+                "duration_ms": 2.246
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.246,
+                  "client_to_server_bytes": 2187,
+                  "server_to_client_bytes": 831
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.098,
+                  "client_to_server_bytes": 2187,
+                  "server_to_client_bytes": 833
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.972,
+                  "client_to_server_bytes": 2187,
+                  "server_to_client_bytes": 832
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.494,
+                  "client_to_server_bytes": 2187,
+                  "server_to_client_bytes": 832
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.388,
+                  "client_to_server_bytes": 2187,
+                  "server_to_client_bytes": 832
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 2135,
+                "server_to_client_bytes": 806,
+                "duration_ms": 3.137813
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 4.519762,
+                  "client_to_server_bytes": 2135,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.864001,
+                  "client_to_server_bytes": 2135,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.137813,
+                  "client_to_server_bytes": 2135,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.665861,
+                  "client_to_server_bytes": 2135,
+                  "server_to_client_bytes": 806
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.666345,
+                  "client_to_server_bytes": 2135,
+                  "server_to_client_bytes": 807
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "classical-fallback",
+              "group": "X25519",
+              "median": {
+                "client_to_server_bytes": 2151,
+                "server_to_client_bytes": 832,
+                "duration_ms": 1.580384
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.712456,
+                  "client_to_server_bytes": 2151,
+                  "server_to_client_bytes": 832
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.580384,
+                  "client_to_server_bytes": 2151,
+                  "server_to_client_bytes": 832
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.545066,
+                  "client_to_server_bytes": 2151,
+                  "server_to_client_bytes": 832
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.654787,
+                  "client_to_server_bytes": 2151,
+                  "server_to_client_bytes": 831
+                },
+                {
+                  "ok": true,
+                  "group": "X25519",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.538012,
+                  "client_to_server_bytes": 2151,
+                  "server_to_client_bytes": 832
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "servers": "new",
+          "clients": "new",
+          "tally": {
+            "pairings": 4,
+            "working": 4,
+            "hybrid": 4,
+            "silently_classical": 0,
+            "broken": 0,
+            "unstable": 0,
+            "withdrawn_group_used": 0
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1934,
+                "server_to_client_bytes": 2345,
+                "duration_ms": 1.528
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.738,
+                  "client_to_server_bytes": 1934,
+                  "server_to_client_bytes": 2345
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.456,
+                  "client_to_server_bytes": 1934,
+                  "server_to_client_bytes": 2345
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.544,
+                  "client_to_server_bytes": 1934,
+                  "server_to_client_bytes": 2346
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.46,
+                  "client_to_server_bytes": 1934,
+                  "server_to_client_bytes": 2346
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.528,
+                  "client_to_server_bytes": 1934,
+                  "server_to_client_bytes": 2345
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1950,
+                "server_to_client_bytes": 2362,
+                "duration_ms": 2.172
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.156,
+                  "client_to_server_bytes": 1950,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.376,
+                  "client_to_server_bytes": 1950,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.235,
+                  "client_to_server_bytes": 1950,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.172,
+                  "client_to_server_bytes": 1950,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.1,
+                  "client_to_server_bytes": 1950,
+                  "server_to_client_bytes": 2363
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1916,
+                "server_to_client_bytes": 2346,
+                "duration_ms": 2.585345
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.634478,
+                  "client_to_server_bytes": 1916,
+                  "server_to_client_bytes": 2346
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.595077,
+                  "client_to_server_bytes": 1916,
+                  "server_to_client_bytes": 2347
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.51172,
+                  "client_to_server_bytes": 1916,
+                  "server_to_client_bytes": 2345
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.585345,
+                  "client_to_server_bytes": 1916,
+                  "server_to_client_bytes": 2346
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.434704,
+                  "client_to_server_bytes": 1916,
+                  "server_to_client_bytes": 2346
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1932,
+                "server_to_client_bytes": 2362,
+                "duration_ms": 3.245926
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 9.674704,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.438438,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.245926,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.119835,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2363
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.136623,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2361
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "violations": []
+    },
+    {
+      "label": "strict",
+      "policies": {
+        "new": {
+          "name": "strict-mlkem768-withdrawn",
+          "groups": [
+            "SecP384r1MLKEM1024"
+          ],
+          "forbidden": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768"
+          ],
+          "require_hybrid": true,
+          "min_tls": "1.3"
+        },
+        "old": {
+          "name": "strict-baseline",
+          "groups": [
+            "X25519MLKEM768"
+          ],
+          "forbidden": [],
+          "require_hybrid": true,
+          "min_tls": "1.3"
+        }
+      },
+      "stages": [
+        {
+          "name": "before",
+          "servers": "old",
+          "clients": "old",
+          "tally": {
+            "pairings": 4,
+            "working": 4,
+            "hybrid": 4,
+            "silently_classical": 0,
+            "broken": 0,
+            "unstable": 0,
+            "withdrawn_group_used": 4
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1483,
+                "server_to_client_bytes": 1800,
+                "duration_ms": 0.825
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.79,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1800
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.928,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.865,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1800
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.825,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1800
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.62,
+                  "client_to_server_bytes": 1483,
+                  "server_to_client_bytes": 1801
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1499,
+                "server_to_client_bytes": 1817,
+                "duration_ms": 0.814
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.814,
+                  "client_to_server_bytes": 1499,
+                  "server_to_client_bytes": 1816
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.721,
+                  "client_to_server_bytes": 1499,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.722,
+                  "client_to_server_bytes": 1499,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.824,
+                  "client_to_server_bytes": 1499,
+                  "server_to_client_bytes": 1818
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 0.892,
+                  "client_to_server_bytes": 1499,
+                  "server_to_client_bytes": 1818
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1457,
+                "server_to_client_bytes": 1801,
+                "duration_ms": 1.077625
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.13182,
+                  "client_to_server_bytes": 1457,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.0383,
+                  "client_to_server_bytes": 1457,
+                  "server_to_client_bytes": 1800
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.077625,
+                  "client_to_server_bytes": 1457,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.02692,
+                  "client_to_server_bytes": 1457,
+                  "server_to_client_bytes": 1801
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.494538,
+                  "client_to_server_bytes": 1457,
+                  "server_to_client_bytes": 1801
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "X25519MLKEM768",
+              "median": {
+                "client_to_server_bytes": 1473,
+                "server_to_client_bytes": 1817,
+                "duration_ms": 2.807566
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.126182,
+                  "client_to_server_bytes": 1473,
+                  "server_to_client_bytes": 1817
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.020379,
+                  "client_to_server_bytes": 1473,
+                  "server_to_client_bytes": 1816
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.807566,
+                  "client_to_server_bytes": 1473,
+                  "server_to_client_bytes": 1818
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.824398,
+                  "client_to_server_bytes": 1473,
+                  "server_to_client_bytes": 1816
+                },
+                {
+                  "ok": true,
+                  "group": "X25519MLKEM768",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.815341,
+                  "client_to_server_bytes": 1473,
+                  "server_to_client_bytes": 1818
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "servers-first",
+          "servers": "new",
+          "clients": "old",
+          "tally": {
+            "pairings": 4,
+            "working": 0,
+            "hybrid": 0,
+            "silently_classical": 0,
+            "broken": 4,
+            "unstable": 0,
+            "withdrawn_group_used": 0
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1419,
+                "server_to_client_bytes": 7,
+                "duration_ms": 0.399
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.446,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.445,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.337,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.399,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.296,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1419,
+                "server_to_client_bytes": 7,
+                "duration_ms": 0.604
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.735,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.415,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.33,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.684,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.604,
+                  "client_to_server_bytes": 1419,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1393,
+                "server_to_client_bytes": 7,
+                "duration_ms": 1.333089
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.941969,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.333089,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.375062,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.269023,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.254443,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1393,
+                "server_to_client_bytes": 7,
+                "duration_ms": 1.688612
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.688612,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.538727,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.830819,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.676953,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.732119,
+                  "client_to_server_bytes": 1393,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "clients-first",
+          "servers": "old",
+          "clients": "new",
+          "tally": {
+            "pairings": 4,
+            "working": 0,
+            "hybrid": 0,
+            "silently_classical": 0,
+            "broken": 4,
+            "unstable": 0,
+            "withdrawn_group_used": 0
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1868,
+                "server_to_client_bytes": 7,
+                "duration_ms": 0.683
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 1.14,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.817,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.683,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.664,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.611,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1868,
+                "server_to_client_bytes": 7,
+                "duration_ms": 0.89
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 1.054,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.885,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.89,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 1.407,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "remote error: tls: handshake failure",
+                  "duration_ms": 0.788,
+                  "client_to_server_bytes": 1868,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1842,
+                "server_to_client_bytes": 7,
+                "duration_ms": 2.540226
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 2.540226,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 2.612591,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 2.614188,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 2.514852,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 2.105238,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "failed",
+              "error_class": "handshake_failure",
+              "median": {
+                "client_to_server_bytes": 1842,
+                "server_to_client_bytes": 7,
+                "duration_ms": 1.720566
+              },
+              "runs": [
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 2.143235,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.94679,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.289969,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.076736,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                },
+                {
+                  "ok": false,
+                  "group": "",
+                  "tls_version": "",
+                  "error_class": "handshake_failure",
+                  "detail": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 402DE9B9D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+                  "duration_ms": 1.720566,
+                  "client_to_server_bytes": 1842,
+                  "server_to_client_bytes": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "servers": "new",
+          "clients": "new",
+          "tally": {
+            "pairings": 4,
+            "working": 4,
+            "hybrid": 4,
+            "silently_classical": 0,
+            "broken": 0,
+            "unstable": 0,
+            "withdrawn_group_used": 0
+          },
+          "cells": [
+            {
+              "client": "go",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1932,
+                "server_to_client_bytes": 2346,
+                "duration_ms": 1.53
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 6.736,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2346
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.825,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2345
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.435,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2347
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.53,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2345
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 1.529,
+                  "client_to_server_bytes": 1932,
+                  "server_to_client_bytes": 2346
+                }
+              ]
+            },
+            {
+              "client": "go",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1948,
+                "server_to_client_bytes": 2362,
+                "duration_ms": 2.258
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.331,
+                  "client_to_server_bytes": 1948,
+                  "server_to_client_bytes": 2361
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.393,
+                  "client_to_server_bytes": 1948,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.179,
+                  "client_to_server_bytes": 1948,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.185,
+                  "client_to_server_bytes": 1948,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.258,
+                  "client_to_server_bytes": 1948,
+                  "server_to_client_bytes": 2362
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "go",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1906,
+                "server_to_client_bytes": 2346,
+                "duration_ms": 5.623821
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 9.934135,
+                  "client_to_server_bytes": 1906,
+                  "server_to_client_bytes": 2345
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 5.675162,
+                  "client_to_server_bytes": 1906,
+                  "server_to_client_bytes": 2346
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 5.623821,
+                  "client_to_server_bytes": 1906,
+                  "server_to_client_bytes": 2346
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 5.557833,
+                  "client_to_server_bytes": 1906,
+                  "server_to_client_bytes": 2347
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 2.483128,
+                  "client_to_server_bytes": 1906,
+                  "server_to_client_bytes": 2345
+                }
+              ]
+            },
+            {
+              "client": "openssl",
+              "server": "openssl",
+              "outcome": "hybrid",
+              "group": "SecP384r1MLKEM1024",
+              "median": {
+                "client_to_server_bytes": 1922,
+                "server_to_client_bytes": 2362,
+                "duration_ms": 3.211628
+              },
+              "runs": [
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.140135,
+                  "client_to_server_bytes": 1922,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.004585,
+                  "client_to_server_bytes": 1922,
+                  "server_to_client_bytes": 2363
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 3.211628,
+                  "client_to_server_bytes": 1922,
+                  "server_to_client_bytes": 2362
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 7.452579,
+                  "client_to_server_bytes": 1922,
+                  "server_to_client_bytes": 2361
+                },
+                {
+                  "ok": true,
+                  "group": "SecP384r1MLKEM1024",
+                  "tls_version": "TLSv1.3",
+                  "error_class": "",
+                  "duration_ms": 7.466593,
+                  "client_to_server_bytes": 1922,
+                  "server_to_client_bytes": 2363
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "violations": []
+    }
+  ]
+}

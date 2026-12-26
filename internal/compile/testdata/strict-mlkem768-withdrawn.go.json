@@ -1,0 +1,10 @@
+{
+  "backend": "go",
+  "settings": {
+    "CurvePreferences": [
+      "SecP384r1MLKEM1024"
+    ],
+    "MinVersion": "VersionTLS13"
+  },
+  "unexpressible": []
+}

@@ -89,3 +89,23 @@ Decisions:
 - An unstable cell has no medians. All runs stay in the JSON file.
 - The Markdown goes to stdout and `--out` writes the JSON. Durations are only in the JSON.
 - A server that refuses its settings makes a `failed` cell with `config_rejected`.
+
+## S4: the swap drill (2026-12-26): DONE
+
+Acceptance:
+- `make check`: pass.
+- `make drill`: exit 0, writes `docs/results/drill.json` and `docs/drill.md`. No Node process left.
+- A backend that keeps the old group list makes the drill exit 1 (`TestAForbiddenGroupMakesTheDrillExit1`).
+
+Measured, 4 pairings per stage, 5 connections each, no unstable cell:
+- Permissive: mid-rollout (either side first) all 4 pairings connect with X25519, silently classical.
+- Strict: mid-rollout all 4 pairings fail with `handshake_failure`.
+- Both: before is X25519MLKEM768, after is SecP384r1MLKEM1024. This is what the plan expected.
+
+Decisions:
+- One run takes several drills: `--from OLD --to NEW` repeats.
+- `servers-first` and `clients-first` are two alternative orders, not consecutive steps.
+- A drill refuses a new policy that forbids no group: its check would be empty.
+- The forbidden check reads every connection of the last stage. A connection that reports no group fails it.
+- "Silently classical" means classical where the same pairing was hybrid before.
+- A test keeps `docs/drill.md` equal to what `docs/results/drill.json` renders to.
