@@ -72,3 +72,20 @@ Decisions:
 - S2 is above the plan's guide of about 10 files or 30 edits, mostly tests.
 - The lifecycle tests are Linux only (`/proc`, `pidfd`).
 - `make check` runs the tests with `-count=1`: Go does not know that they depend on the Node binary.
+
+## S3: matrix and observer (2026-12-26): DONE
+
+Acceptance:
+- `make check`: pass.
+- `go run ./cmd/swapbench matrix --server-policy policies/baseline.yaml --client-policy policies/baseline.yaml`:
+  exit 0, 4 `hybrid` cells, all X25519MLKEM768, 5 connections each. No Node process left.
+
+Decisions:
+- The handshake byte count ends with the client's first TLS record of type application_data (its encrypted
+  Finished or alert). What a server sends after that, such as session tickets and the test's `ok` line, is
+  left out. TLS 1.2 framing is not handled: the two backends always negotiate TLS 1.3 with each other.
+- A cell is `unstable` when its repeats differ in outcome, group or error class. Byte counts and durations may
+  differ between repeats (the ECDSA signature length varies), so they do not make a cell unstable.
+- An unstable cell has no medians. All runs stay in the JSON file.
+- The Markdown goes to stdout and `--out` writes the JSON. Durations are only in the JSON.
+- A server that refuses its settings makes a `failed` cell with `config_rejected`.

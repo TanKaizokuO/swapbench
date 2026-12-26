@@ -72,7 +72,6 @@ func TestUsage(t *testing.T) {
 }
 
 func TestCompile(t *testing.T) {
-	const baseline = "../../policies/baseline.yaml"
 	for _, args := range [][]string{
 		{"compile", baseline, "--backend", "go"},
 		{"compile", "--backend=go", baseline},

@@ -23,6 +23,8 @@ const usage = `usage:
   swapbench doctor     versions, and the groups each backend really negotiates
   swapbench compile POLICY --backend go|openssl
                        a policy file as the backend's own settings, and what it cannot express
+  swapbench matrix --server-policy P --client-policy P [--repeat 5] [--out FILE]
+                       every client stack against every server stack, on 127.0.0.1
   swapbench --version
 
 SWAPBENCH_NODE is the Node binary of the openssl backend (default /usr/bin/node).
@@ -50,6 +52,8 @@ func run(ctx context.Context, args []string, getenv func(string) string, stdout,
 		return doctor(ctx, getenv, stdout, stderr)
 	case "compile":
 		return compilePolicy(args[1:], stdout, stderr)
+	case "matrix":
+		return matrix(ctx, args[1:], getenv, stdout, stderr)
 	case "--version", "version":
 		fmt.Fprintln(stdout, version)
 		return 0
