@@ -126,3 +126,7 @@ Two stacks, one version of each, fresh handshakes on loopback. Read
 [docs/limitations.md](docs/limitations.md) before drawing a conclusion about your own systems.
 
 MIT license.
+
+## License
+
+[MIT](LICENSE).
