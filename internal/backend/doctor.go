@@ -4,34 +4,19 @@
 package backend
 
 import (
-	"bytes"
 	"context"
-	"crypto/tls"
-	_ "embed"
-	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
-	"net"
-	"os/exec"
 	"runtime"
 	"strconv"
 	"strings"
-	"time"
 
+	"swapbench/internal/compile"
 	"swapbench/internal/policy"
 )
 
 // DefaultNode is the Node binary used when SWAPBENCH_NODE is not set.
 const DefaultNode = "/usr/bin/node"
-
-const (
-	probeTimeout = 5 * time.Second
-	maxProbeOut  = 64 << 10
-)
-
-//go:embed probe.mjs
-var probeScript string
 
 // Report is what doctor found. The groups are measured, not looked up.
 type Report struct {
@@ -69,21 +54,66 @@ func Diagnose(ctx context.Context, nodePath string) (Report, error) {
 	if err != nil {
 		return r, err
 	}
-	for _, g := range policy.Groups() {
-		err := probeGo(ctx, pki, g)
-		reason := ""
-		if err != nil {
-			reason = err.Error()
-		}
-		r.Go.add(g, err == nil, reason)
+	err = measureGroups(ctx, NewGo(pki), &r.Go, func(g policy.Group) compile.Settings {
+		return compile.Settings{CurvePreferences: []string{g.GoID.String()}, MinVersion: "VersionTLS13"}
+	})
+	if err != nil {
+		return r, fmt.Errorf("go: %w", err)
 	}
-	if err := probeNode(ctx, pki, &r); err != nil {
+
+	node, err := StartNode(ctx, NodeOptions{Path: nodePath, PKI: pki})
+	if err != nil {
 		return r, fmt.Errorf("node %s: %w", nodePath, err)
 	}
+	defer node.Close()
+	r.NodeVersion, r.OpenSSLVersion = node.NodeVersion, node.OpenSSLVersion
 	if !atLeast35(r.OpenSSLVersion) {
 		return r, fmt.Errorf("OpenSSL %q inside Node is older than 3.5: set SWAPBENCH_NODE to a newer Node", r.OpenSSLVersion)
 	}
+	err = measureGroups(ctx, node, &r.OpenSSL, func(g policy.Group) compile.Settings {
+		return compile.Settings{ECDHCurve: g.OpenSSL, NodeMinVersion: "TLSv1.3"}
+	})
+	if err != nil {
+		return r, fmt.Errorf("node %s: %w", nodePath, err)
+	}
 	return r, missingHybrid(r)
+}
+
+// measureGroups makes, for every group, one handshake with both ends restricted
+// to it.
+func measureGroups(ctx context.Context, b Backend, found *Groups, settings func(policy.Group) compile.Settings) error {
+	for _, g := range policy.Groups() {
+		result, err := handshake(ctx, b, b, settings(g), settings(g))
+		var reason string
+		switch {
+		case err != nil:
+			return fmt.Errorf("%s: %w", g.Name, err)
+		case !result.OK:
+			reason = result.ErrorClass + ": " + result.Detail
+		case result.Group != g.Name:
+			reason = fmt.Sprintf("negotiated %q instead", result.Group)
+		}
+		found.add(g, reason == "", reason)
+	}
+	return nil
+}
+
+// handshake starts a server, dials it once and closes it. A server that refuses
+// its settings gives a config_rejected result.
+func handshake(ctx context.Context, client, server Backend, cs, ss compile.Settings) (result Result, err error) {
+	s, err := server.Serve(ctx, ss)
+	if rejected, ok := err.(*ConfigError); ok {
+		return Result{ErrorClass: ConfigRejected, Detail: rejected.Detail}, nil
+	}
+	if err != nil {
+		return Result{}, err
+	}
+	defer func() {
+		if cerr := s.Close(); err == nil {
+			err = cerr
+		}
+	}()
+	return client.Dial(ctx, s.Addr(), cs)
 }
 
 func missingHybrid(r Report) error {
@@ -105,150 +135,6 @@ func atLeast35(version string) bool {
 	a, errA := strconv.Atoi(major)
 	b, errB := strconv.Atoi(minor)
 	return errA == nil && errB == nil && (a > 3 || a == 3 && b >= 5)
-}
-
-// probeGo runs one loopback handshake with both ends restricted to g.
-func probeGo(ctx context.Context, pki *PKI, g policy.Group) error {
-	ctx, cancel := context.WithTimeout(ctx, probeTimeout)
-	defer cancel()
-	listener, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		return err
-	}
-	defer listener.Close()
-
-	served := make(chan struct{})
-	go func() {
-		defer close(served)
-		raw, err := listener.Accept()
-		if err != nil {
-			return
-		}
-		conn := tls.Server(raw, &tls.Config{
-			Certificates:     []tls.Certificate{pki.server},
-			CurvePreferences: []tls.CurveID{g.GoID},
-			MinVersion:       tls.VersionTLS13,
-		})
-		defer conn.Close()
-		if conn.HandshakeContext(ctx) == nil {
-			_, _ = conn.Write([]byte("ok\n"))
-		}
-	}()
-	defer func() {
-		listener.Close()
-		<-served
-	}()
-
-	dialer := tls.Dialer{Config: &tls.Config{
-		RootCAs:          pki.roots,
-		CurvePreferences: []tls.CurveID{g.GoID},
-		MinVersion:       tls.VersionTLS13,
-	}}
-	conn, err := dialer.DialContext(ctx, "tcp", listener.Addr().String())
-	if err != nil {
-		return err
-	}
-	defer conn.Close()
-	deadline, _ := ctx.Deadline()
-	if err := conn.SetDeadline(deadline); err != nil {
-		return err
-	}
-	if _, err := io.ReadFull(conn, make([]byte, 3)); err != nil {
-		return err
-	}
-	if id := conn.(*tls.Conn).ConnectionState().CurveID; id != g.GoID {
-		return fmt.Errorf("negotiated %v", id)
-	}
-	return nil
-}
-
-func probeNode(ctx context.Context, pki *PKI, r *Report) error {
-	var names []string
-	for _, g := range policy.Groups() {
-		names = append(names, g.OpenSSL)
-	}
-	request, err := json.Marshal(map[string]any{
-		"ca":        string(pki.caPEM),
-		"cert":      string(pki.certPEM),
-		"key":       string(pki.keyPEM),
-		"groups":    names,
-		"timeoutMs": probeTimeout.Milliseconds(),
-	})
-	if err != nil {
-		return err
-	}
-	// Each group has its own limit in the script; this one bounds the whole run.
-	ctx, cancel := context.WithTimeout(ctx, time.Duration(len(names)+1)*probeTimeout)
-	defer cancel()
-	out, err := runOnce(ctx, request, r.NodePath, "--input-type=module", "--eval", probeScript)
-	if err != nil {
-		return err
-	}
-	var reply struct {
-		Node    string `json:"node"`
-		OpenSSL string `json:"openssl"`
-		Groups  []struct {
-			Name   string `json:"name"`
-			OK     bool   `json:"ok"`
-			Detail string `json:"detail"`
-		} `json:"groups"`
-	}
-	if err := json.Unmarshal(out, &reply); err != nil {
-		return fmt.Errorf("unreadable reply (%d bytes): %w", len(out), err)
-	}
-	if reply.Node == "" || reply.OpenSSL == "" {
-		return errors.New("reply has no versions")
-	}
-	r.NodeVersion, r.OpenSSLVersion = reply.Node, reply.OpenSSL
-	for _, got := range reply.Groups {
-		for _, g := range policy.Groups() {
-			if g.OpenSSL == got.Name {
-				r.OpenSSL.add(g, got.OK, got.Detail)
-			}
-		}
-	}
-	return nil
-}
-
-// limited keeps the first max bytes written to it and notes that more came.
-type limited struct {
-	buf  bytes.Buffer
-	max  int
-	over bool
-}
-
-func (l *limited) Write(p []byte) (int, error) {
-	n := len(p)
-	if room := l.max - l.buf.Len(); n > room {
-		p, l.over = p[:room], true
-	}
-	l.buf.Write(p)
-	return n, nil
-}
-
-// runOnce runs a child to completion with limits on its time and output.
-func runOnce(ctx context.Context, stdin []byte, path string, args ...string) ([]byte, error) {
-	stdout := &limited{max: maxProbeOut}
-	stderr := &limited{max: 1 << 10}
-	cmd := exec.Command(path, args...)
-	cmd.Stdin, cmd.Stdout, cmd.Stderr = bytes.NewReader(stdin), stdout, stderr
-	c, err := startChild(cmd)
-	if err != nil {
-		return nil, err
-	}
-	select {
-	case <-c.done:
-	case <-ctx.Done():
-		c.stop()
-		return nil, fmt.Errorf("no reply in time: %w", ctx.Err())
-	}
-	if c.err != nil {
-		return nil, fmt.Errorf("%w: %s", c.err, strings.TrimSpace(stderr.buf.String()))
-	}
-	if stdout.over {
-		return nil, fmt.Errorf("reply is longer than %d bytes", maxProbeOut)
-	}
-	return stdout.buf.Bytes(), nil
 }
 
 // Write prints the report.

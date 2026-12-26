@@ -9,11 +9,11 @@ import (
 	"testing"
 )
 
-// fakeNode is a Node binary that answers doctor's probe with a fixed line.
+// fakeNode is a Node binary that answers the first request with a fixed line.
 func fakeNode(t *testing.T, reply string) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "node")
-	script := "#!/bin/sh\ncat >/dev/null\necho '" + reply + "'\n"
+	script := "#!/bin/sh\nread -r request\necho '" + reply + "'\ncat >/dev/null\n"
 	if err := os.WriteFile(path, []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -34,7 +34,7 @@ func runWithNode(t *testing.T, node string, args ...string) (int, string, string
 }
 
 func TestDoctorRejectsOldOpenSSL(t *testing.T) {
-	node := fakeNode(t, `{"node":"v18.19.1","openssl":"3.0.13","groups":[]}`)
+	node := fakeNode(t, `{"id":1,"node":"v18.19.1","openssl":"3.0.13"}`)
 	code, stdout, stderr := runWithNode(t, node, "doctor")
 	if code != 1 {
 		t.Fatalf("exit %d, want 1", code)

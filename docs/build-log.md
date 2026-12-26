@@ -42,3 +42,33 @@ Decisions:
 - Pure ML-KEM groups are unknown groups to a policy.
 - YAML is `go.yaml.in/yaml/v3` v3.0.6, the maintained fork of `gopkg.in/yaml.v3`.
 - New golden files are written with `go test ./internal/compile -update`.
+
+## S2: backend agents (2026-12-26): DONE
+
+Acceptance:
+- `make check`: pass, also in a fresh clone.
+- `go test -race ./internal/backend -run TestPairs -v`: pass. All 4 client and server pairings (go and
+  openssl each way) negotiate X25519MLKEM768 over TLSv1.3. All 4 give `handshake_failure` for a
+  hybrid-only client against an X25519-only server.
+
+Measured here (go1.27.3, OpenSSL 3.5.10 through Node v24.24.0), each held by a test:
+- Go takes its own order whatever the list says, for all 21 pairs of the 7 groups.
+- An OpenSSL server follows a `/` list, with either client. With `:` lists it can drop to X25519 although
+  both sides support a hybrid.
+- With `minVersion: TLSv1.2` and an RSA certificate, an OpenSSL server limited to X25519MLKEM768 accepts a
+  static RSA connection with no group.
+
+Decisions:
+- A server writes `ok` after its handshake and the client waits for it, so a success means that both sides
+  finished. `duration_ms` ends when the client's handshake does.
+- `Result` also has `detail`, the stack's own error text, for every failure. A certificate that does not
+  verify is `other`, not `handshake_failure`.
+- Go errors are classed by their text: crypto/tls does not export the type of a TCP alert.
+- Any broken, late or oversized exchange with the agent kills it; later calls return the same error.
+- Against leftover children: stdin end of file, and on Linux the parent death signal and a process group.
+  Outside Linux only the first works, so a stuck agent could survive there.
+- `agent.mjs` is embedded in the binary. `internal/backend/probe.mjs` of S0 is gone: doctor now measures
+  through `Serve` and `Dial`, and the fake Node in the tests speaks the agent protocol.
+- S2 is above the plan's guide of about 10 files or 30 edits, mostly tests.
+- The lifecycle tests are Linux only (`/proc`, `pidfd`).
+- `make check` runs the tests with `-count=1`: Go does not know that they depend on the Node binary.

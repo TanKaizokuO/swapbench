@@ -7,12 +7,14 @@ The plan is `../BUILD_PLAN.md` sections 3 and 5. Read the last entry of `docs/bu
 ## Commands
 - `make setup`: download the modules (network, once). Tests also need Node with OpenSSL 3.5 or later at
   `/usr/bin/node`, or set `SWAPBENCH_NODE`.
-- `make check`: gofmt, go vet, `go test -race ./...`. Must pass offline before a phase is done.
+- `make check`: gofmt, go vet, `go test -race -count=1 ./...` (no cached results: the tests run Node). Must pass offline before a phase is done.
 - `go run ./cmd/swapbench doctor`: versions and the groups each backend really negotiates.
 - `go run ./cmd/swapbench compile POLICY --backend go|openssl`: native settings and what they cannot express.
 
 ## Layout
 - `cmd/swapbench/`: the command line. `internal/`: the packages. `policies/`: policy files. `docs/`: the build log.
+- `backends/openssl-node/agent.mjs`: the openssl backend, one JSON object per line on stdin and stdout.
+  It is embedded in the binary.
 - The `openssl` backend is OpenSSL reached through Node's `tls` module. It is not nginx. Say so in the
   README and in every table.
 
