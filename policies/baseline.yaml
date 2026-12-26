@@ -1,0 +1,6 @@
+# What is deployed today: hybrid first, with a classical fallback.
+version: 1
+groups: [X25519MLKEM768, X25519]   # preference order
+forbidden: []
+require_hybrid: false
+min_tls: "1.3"

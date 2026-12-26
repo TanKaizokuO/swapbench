@@ -70,3 +70,38 @@ func TestUsage(t *testing.T) {
 		}
 	}
 }
+
+func TestCompile(t *testing.T) {
+	const baseline = "../../policies/baseline.yaml"
+	for _, args := range [][]string{
+		{"compile", baseline, "--backend", "go"},
+		{"compile", "--backend=go", baseline},
+	} {
+		code, stdout, stderr := runWithNode(t, "", args...)
+		if code != 0 || !strings.Contains(stdout, "Go ignores the order of CurvePreferences") {
+			t.Fatalf("%q: exit %d\n%s%s", args, code, stdout, stderr)
+		}
+	}
+	bad := filepath.Join(t.TempDir(), "bad.yaml")
+	if err := os.WriteFile(bad, []byte("version: 1\ngroups: []\nmin_tls: \"1.3\"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		want int
+		text string
+		args []string
+	}{
+		{1, "groups: the list is empty", []string{"compile", bad, "--backend", "go"}},
+		{1, "no-such-file", []string{"compile", "no-such-file", "--backend", "go"}},
+		{1, "unknown backend", []string{"compile", baseline, "--backend", "nginx"}},
+		{2, "usage", []string{"compile", baseline}},
+		{2, "usage", []string{"compile", "--backend", "go"}},
+		{2, "usage", []string{"compile", baseline, baseline, "--backend", "go"}},
+		{2, "not defined", []string{"compile", baseline, "--nope"}},
+	} {
+		code, _, stderr := runWithNode(t, "", c.args...)
+		if code != c.want || !strings.Contains(stderr, c.text) {
+			t.Errorf("%q: exit %d, stderr %q", c.args, code, stderr)
+		}
+	}
+}

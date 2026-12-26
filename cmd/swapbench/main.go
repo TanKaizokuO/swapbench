@@ -5,18 +5,24 @@ package main
 
 import (
 	"context"
+	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"os"
 	"os/signal"
 
 	"swapbench/internal/backend"
+	"swapbench/internal/compile"
+	"swapbench/internal/policy"
 )
 
 const version = "swapbench 0.1.0-dev. Experimental. Not audited. Not for production use."
 
 const usage = `usage:
   swapbench doctor     versions, and the groups each backend really negotiates
+  swapbench compile POLICY --backend go|openssl
+                       a policy file as the backend's own settings, and what it cannot express
   swapbench --version
 
 SWAPBENCH_NODE is the Node binary of the openssl backend (default /usr/bin/node).
@@ -29,7 +35,7 @@ func main() {
 	os.Exit(code)
 }
 
-// run returns the exit code: 0 done, 1 the check failed, 2 wrong usage.
+// run returns the exit code: 0 done, 1 the command failed, 2 wrong usage.
 func run(ctx context.Context, args []string, getenv func(string) string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
 		fmt.Fprint(stderr, usage)
@@ -42,6 +48,8 @@ func run(ctx context.Context, args []string, getenv func(string) string, stdout,
 			return 2
 		}
 		return doctor(ctx, getenv, stdout, stderr)
+	case "compile":
+		return compilePolicy(args[1:], stdout, stderr)
 	case "--version", "version":
 		fmt.Fprintln(stdout, version)
 		return 0
@@ -66,6 +74,44 @@ func doctor(ctx context.Context, getenv func(string) string, stdout, stderr io.W
 	report.Write(stdout)
 	if err != nil {
 		fmt.Fprintln(stderr, "doctor:", err)
+		return 1
+	}
+	return 0
+}
+
+// compilePolicy takes one policy file; --backend may come before or after it.
+func compilePolicy(args []string, stdout, stderr io.Writer) int {
+	flags := flag.NewFlagSet("compile", flag.ContinueOnError)
+	flags.SetOutput(io.Discard)
+	name := flags.String("backend", "", "go or openssl")
+	var files []string
+	for len(args) > 0 {
+		if err := flags.Parse(args); err != nil {
+			fmt.Fprintf(stderr, "compile: %v\n%s", err, usage)
+			return 2
+		}
+		if args = flags.Args(); len(args) > 0 {
+			files, args = append(files, args[0]), args[1:]
+		}
+	}
+	if len(files) != 1 || *name == "" {
+		fmt.Fprint(stderr, usage)
+		return 2
+	}
+	p, err := policy.Load(files[0])
+	if err != nil {
+		fmt.Fprintln(stderr, "compile:", err)
+		return 1
+	}
+	out, err := compile.Compile(p, *name)
+	if err != nil {
+		fmt.Fprintln(stderr, "compile:", err)
+		return 1
+	}
+	enc := json.NewEncoder(stdout)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(out); err != nil {
+		fmt.Fprintln(stderr, "compile:", err)
 		return 1
 	}
 	return 0
