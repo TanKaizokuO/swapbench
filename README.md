@@ -125,6 +125,13 @@ system is to change algorithms. SwapBench only reports what connections did whil
 Two stacks, one version of each, fresh handshakes on loopback. Read
 [docs/limitations.md](docs/limitations.md) before drawing a conclusion about your own systems.
 
+## Future work
+
+- **Real servers and proxies.** Add backends for nginx, Envoy and HAProxy, which read their own
+  configuration. None of them has been tested.
+- **Real networks.** Run the drills beyond loopback, with loss, MTU limits and middleboxes in the path,
+  where larger hybrid handshakes may fail.
+
 MIT license.
 
 ## License
