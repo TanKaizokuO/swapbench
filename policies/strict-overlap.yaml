@@ -1,0 +1,6 @@
+# The middle step of a hybrid-only rollout.
+version: 1
+groups: [SecP384r1MLKEM1024, X25519MLKEM768]   # preference order
+forbidden: []
+require_hybrid: true
+min_tls: "1.3"

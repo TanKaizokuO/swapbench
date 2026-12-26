@@ -8,11 +8,15 @@ The plan is `../BUILD_PLAN.md` sections 3 and 5. Read the last entry of `docs/bu
 - `make setup`: download the modules (network, once). Tests also need Node with OpenSSL 3.5 or later at
   `/usr/bin/node`, or set `SWAPBENCH_NODE`.
 - `make check`: gofmt, go vet, `go test -race -count=1 ./...` (no cached results: the tests run Node). Must pass offline before a phase is done.
+- `make demo`: the four drills on loopback, one table. `make drill`: the same, and rewrites
+  `docs/results/drill.json` and `docs/drill.md`. The drills are listed in `scripts/demo.sh`.
+  A test ties the README's table and byte counts to the result file.
+- `go run ./cmd/swapbench matrix|drill`: see `--help`.
 - `go run ./cmd/swapbench doctor`: versions and the groups each backend really negotiates.
 - `go run ./cmd/swapbench compile POLICY --backend go|openssl`: native settings and what they cannot express.
 
 ## Layout
-- `cmd/swapbench/`: the command line. `internal/`: the packages. `policies/`: policy files. `docs/`: the build log.
+- `cmd/swapbench/`: the command line. `internal/`: the packages. `policies/`: policy files. `docs/`: the build log, the drill page and the measured results.
 - `backends/openssl-node/agent.mjs`: the openssl backend, one JSON object per line on stdin and stdout.
   It is embedded in the binary.
 - The `openssl` backend is OpenSSL reached through Node's `tls` module. It is not nginx. Say so in the

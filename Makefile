@@ -3,7 +3,7 @@
 export GOTOOLCHAIN = go1.27.3
 OFFLINE = GOPROXY=off GOFLAGS=-mod=readonly
 
-.PHONY: setup check drill
+.PHONY: setup check demo drill
 
 # Needs the network once. Everything after this runs offline.
 setup:
@@ -15,9 +15,10 @@ check:
 	$(OFFLINE) go vet ./...
 	$(OFFLINE) go test -race -count=1 ./...
 
-# Every step of the rollout, measured on 127.0.0.1. Rewrites docs/results/drill.json and docs/drill.md.
+# Every step of the four drills, measured on 127.0.0.1. Prints one table.
+demo:
+	./scripts/demo.sh
+
+# The same, and rewrites docs/results/drill.json and docs/drill.md.
 drill:
-	$(OFFLINE) go run ./cmd/swapbench drill \
-	  --from policies/baseline.yaml --to policies/mlkem768-withdrawn.yaml \
-	  --from policies/strict-baseline.yaml --to policies/strict-mlkem768-withdrawn.yaml \
-	  --json docs/results/drill.json --md docs/drill.md
+	./scripts/demo.sh --json docs/results/drill.json --md docs/drill.md

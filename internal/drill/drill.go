@@ -28,8 +28,9 @@ type Stage struct {
 	Client string `json:"clients"`
 }
 
-// Stages lists the states a rollout can be in. servers-first and clients-first
-// are the two ways to get from before to after, not two steps of one rollout.
+// Stages lists the states a rollout without an overlap can be in. servers-first
+// and clients-first are the two ways to get from before to after, not two steps
+// of one rollout.
 func Stages() []Stage {
 	return []Stage{
 		{"before", Old, Old},
@@ -48,14 +49,19 @@ type Named struct {
 // Spec is one drill.
 type Spec struct {
 	From, To Named
+	Overlap  *Named // nil: from the old policy straight to the new one
 }
 
 // Label says what kind of drill it is.
 func (s Spec) Label() string {
+	label := "permissive"
 	if s.From.Policy.RequireHybrid && s.To.Policy.RequireHybrid {
-		return "strict"
+		label = "strict"
 	}
-	return "permissive"
+	if s.Overlap != nil {
+		label += " with overlap"
+	}
+	return label
 }
 
 // Tally counts the pairings of a stage.
@@ -98,7 +104,7 @@ func (v Violation) String() string {
 // Drill is one rehearsed withdrawal.
 type Drill struct {
 	Label      string                        `json:"label"`
-	Policies   map[string]observe.PolicyInfo `json:"policies"` // by old and new
+	Policies   map[string]observe.PolicyInfo `json:"policies"` // by old, new and overlap
 	Stages     []StageResult                 `json:"stages"`
 	Violations []Violation                   `json:"violations"`
 }
@@ -109,12 +115,16 @@ func Run(ctx context.Context, stacks *observe.Stacks, spec Spec, repeat int) (Dr
 		return Drill{}, errors.New(spec.To.Name + ": the new policy forbids no group: there is nothing to withdraw")
 	}
 	policies := map[string]Named{Old: spec.From, New: spec.To}
+	stages := Stages()
+	if spec.Overlap != nil {
+		policies[Overlap], stages = *spec.Overlap, overlapStages()
+	}
 	d := Drill{Label: spec.Label(), Policies: map[string]observe.PolicyInfo{}, Violations: []Violation{}}
 	for role, n := range policies {
 		d.Policies[role] = observe.Info(n.Name, n.Policy)
 	}
 	var before []observe.Cell
-	for _, stage := range Stages() {
+	for _, stage := range stages {
 		cells, err := observe.Matrix(ctx, stacks, policies[stage.Server].Policy, policies[stage.Client].Policy, repeat)
 		if err != nil {
 			return Drill{}, fmt.Errorf("stage %s: %w", stage.Name, err)

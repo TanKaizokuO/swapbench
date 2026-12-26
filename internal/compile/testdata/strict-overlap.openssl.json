@@ -1,0 +1,13 @@
+{
+  "backend": "openssl",
+  "settings": {
+    "ecdhCurve": "SecP384r1MLKEM1024/X25519MLKEM768",
+    "minVersion": "TLSv1.3"
+  },
+  "unexpressible": [
+    {
+      "field": "groups",
+      "reason": "The preference order binds only a server. A client can choose which key share it sends first, but the server picks the group."
+    }
+  ]
+}

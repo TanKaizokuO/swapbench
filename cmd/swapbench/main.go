@@ -25,9 +25,9 @@ const usage = `usage:
                        a policy file as the backend's own settings, and what it cannot express
   swapbench matrix --server-policy P --client-policy P [--repeat 5] [--out FILE]
                        every client stack against every server stack, on 127.0.0.1
-  swapbench drill --from OLD --to NEW [--from OLD --to NEW ...] [--repeat 5] [--json FILE] [--md FILE]
-                       every step of the rollout from OLD to NEW; exit 1 if the last step
-                       still uses a group NEW forbids
+  swapbench drill --from OLD [--overlap MID] --to NEW [--from ...] [--repeat 5] [--json FILE] [--md FILE]
+                       every step of the rollout from OLD to NEW, through MID if given; exit 1
+                       if the last step still uses a group NEW forbids
   swapbench --version
 
 SWAPBENCH_NODE is the Node binary of the openssl backend (default /usr/bin/node).

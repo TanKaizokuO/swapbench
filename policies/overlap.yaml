@@ -1,0 +1,6 @@
+# The middle step: the old and the new hybrid group both allowed, new one first.
+version: 1
+groups: [SecP384r1MLKEM1024, X25519MLKEM768, X25519]   # preference order
+forbidden: []
+require_hybrid: false
+min_tls: "1.3"

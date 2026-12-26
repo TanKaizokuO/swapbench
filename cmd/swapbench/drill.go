@@ -16,7 +16,7 @@ import (
 )
 
 // drillFiles are the policy files of one drill.
-type drillFiles struct{ from, to string }
+type drillFiles struct{ from, overlap, to string }
 
 func drillCommand(ctx context.Context, args []string, getenv func(string) string, stdout, stderr io.Writer) int {
 	var files []drillFiles
@@ -31,6 +31,13 @@ func drillCommand(ctx context.Context, args []string, getenv func(string) string
 			return errors.New("--to needs its own --from before it")
 		}
 		files[len(files)-1].to = path
+		return nil
+	})
+	flags.Func("overlap", "a policy for a middle step", func(path string) error {
+		if len(files) == 0 || files[len(files)-1].overlap != "" {
+			return errors.New("--overlap needs its own --from before it")
+		}
+		files[len(files)-1].overlap = path
 		return nil
 	})
 	repeat := flags.Int("repeat", defaultRepeat, "connections per pairing and stage")
@@ -111,7 +118,15 @@ func loadSpecs(files []drillFiles) ([]drill.Spec, error) {
 		if err != nil {
 			return nil, err
 		}
-		specs = append(specs, drill.Spec{From: from, To: to})
+		spec := drill.Spec{From: from, To: to}
+		if f.overlap != "" {
+			overlap, err := load(f.overlap)
+			if err != nil {
+				return nil, err
+			}
+			spec.Overlap = &overlap
+		}
+		specs = append(specs, spec)
 	}
 	return specs, nil
 }

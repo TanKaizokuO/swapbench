@@ -1,0 +1,17 @@
+{
+  "backend": "go",
+  "settings": {
+    "CurvePreferences": [
+      "SecP384r1MLKEM1024",
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "MinVersion": "VersionTLS13"
+  },
+  "unexpressible": [
+    {
+      "field": "groups",
+      "reason": "Go ignores the order of CurvePreferences (documented in crypto/tls), so the preference order cannot be expressed. Go's own order for these groups is X25519MLKEM768, SecP384r1MLKEM1024, X25519; a server also takes a hybrid before a classical group, and among those a group the client sent a key share for."
+    }
+  ]
+}

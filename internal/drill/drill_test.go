@@ -47,6 +47,29 @@ func TestStages(t *testing.T) {
 	}
 }
 
+// No side gets the new policy before every side has the overlap: a stage never
+// pairs the old policy with the new one.
+func TestOverlapStages(t *testing.T) {
+	stages := overlapStages()
+	reachedNew := false
+	for _, s := range stages {
+		if s.Server == Old && s.Client == New || s.Server == New && s.Client == Old {
+			t.Errorf("%+v pairs old with new", s)
+		}
+		if s.Server == New || s.Client == New {
+			reachedNew = true
+		} else if reachedNew {
+			t.Errorf("%+v comes after a side left the overlap", s)
+		}
+		if reachedNew && (s.Server == Old || s.Client == Old) {
+			t.Errorf("%+v goes back to the old policy", s)
+		}
+	}
+	if len(stages) != 7 || stages[0] != (Stage{"before", Old, Old}) || stages[6] != (Stage{"after", New, New}) {
+		t.Errorf("%+v", stages)
+	}
+}
+
 // stuck is a stack that never applies a change: whatever it is told, it keeps
 // its old group list.
 type stuck struct{ backend.Backend }
@@ -65,7 +88,7 @@ func TestAForbiddenGroupIsFound(t *testing.T) {
 	s := stacks(t)
 	s.Clients[compile.OpenSSL] = stuck{s.Clients[compile.OpenSSL]}
 	s.Servers[compile.OpenSSL] = stuck{s.Servers[compile.OpenSSL]}
-	d, err := Run(context.Background(), s, Spec{load(t, "baseline"), load(t, "mlkem768-withdrawn")}, 2)
+	d, err := Run(context.Background(), s, Spec{From: load(t, "baseline"), To: load(t, "mlkem768-withdrawn")}, 2)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -109,7 +132,7 @@ func TestSilentlyClassicalNeedsAHybridBefore(t *testing.T) {
 
 func TestNothingToWithdraw(t *testing.T) {
 	from := load(t, "baseline")
-	if _, err := Run(context.Background(), &observe.Stacks{}, Spec{from, from}, 1); err == nil {
+	if _, err := Run(context.Background(), &observe.Stacks{}, Spec{From: from, To: from}, 1); err == nil {
 		t.Error("a drill that forbids nothing was run")
 	}
 }

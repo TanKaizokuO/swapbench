@@ -109,3 +109,25 @@ Decisions:
 - The forbidden check reads every connection of the last stage. A connection that reports no group fails it.
 - "Silently classical" means classical where the same pairing was hybrid before.
 - A test keeps `docs/drill.md` equal to what `docs/results/drill.json` renders to.
+
+## S5: overlap step, demo and README (2026-12-26): DONE
+
+Acceptance:
+- `make check`: pass.
+- `make demo`: exit 0, one table for the four drills, offline.
+
+Measured: both overlap drills (permissive and strict) have no broken and no silently classical pairing in
+any of their 7 stages. The withdrawn group stays in use during the overlap: all 4 pairings while one side
+has it, and the Go client and Go server pairing when both do (Go ignores the order, so the plan's "new
+group first" does not move it).
+
+Decisions:
+- Two overlap policies, `overlap.yaml` (with the X25519 fallback) and `strict-overlap.yaml`, so that each
+  of the permissive and strict drills also runs with an overlap.
+- With an overlap a drill has 7 stages; every side has the overlap before any side gets the new policy.
+- `make demo` and `make drill` share `scripts/demo.sh`, the one list of drills.
+- The page has a handshake size table from the strict drill, where each side offers one group.
+- HelloRetryRequest is not recorded; the README says it is inferred from the byte count.
+- `PQBlocks/crypto-agility` was not read or run here; the README takes its description from plan section 2.1.
+- Tests tie the README's table, versions and byte counts, and `docs/drill.md`, to
+  `docs/results/drill.json`.

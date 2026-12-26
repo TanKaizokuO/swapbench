@@ -18,15 +18,19 @@ const (
 	withdrawn       = "../../policies/mlkem768-withdrawn.yaml"
 	strictBaseline  = "../../policies/strict-baseline.yaml"
 	strictWithdrawn = "../../policies/strict-mlkem768-withdrawn.yaml"
+	overlap         = "../../policies/overlap.yaml"
+	strictOverlap   = "../../policies/strict-overlap.yaml"
 )
 
-// What the permissive and the strict drill measured, held as a test.
+// What the drills measured, held as a test.
 func TestDrill(t *testing.T) {
 	dir := t.TempDir()
 	jsonFile, mdFile := filepath.Join(dir, "drill.json"), filepath.Join(dir, "drill.md")
 	code, stdout, stderr := runWithNode(t, testNode(), "drill",
 		"--from", baseline, "--to", withdrawn,
 		"--from", strictBaseline, "--to", strictWithdrawn,
+		"--from", baseline, "--overlap", overlap, "--to", withdrawn,
+		"--from", strictBaseline, "--overlap", strictOverlap, "--to", strictWithdrawn,
 		"--repeat", "2", "--json", jsonFile, "--md", mdFile)
 	if code != 0 {
 		t.Fatalf("exit %d: %s", code, stderr)
@@ -45,19 +49,37 @@ func TestDrill(t *testing.T) {
 	}
 	all := drill.Tally{Pairings: 4, Working: 4, Hybrid: 4, Withdrawn: 4}
 	after := drill.Tally{Pairings: 4, Working: 4, Hybrid: 4}
+	// With the overlap on both sides, one pairing still uses the withdrawn group.
+	oneLeft := drill.Tally{Pairings: 4, Working: 4, Hybrid: 4, Withdrawn: 1}
+	overlapped := []drill.Tally{all, all, all, oneLeft, after, after, after}
 	want := map[string][]drill.Tally{
 		"permissive": {all,
 			{Pairings: 4, Working: 4, SilentlyClassical: 4},
 			{Pairings: 4, Working: 4, SilentlyClassical: 4},
 			after},
 		"strict": {all, {Pairings: 4, Broken: 4}, {Pairings: 4, Broken: 4}, after},
+
+		"permissive with overlap": overlapped,
+		"strict with overlap":     overlapped,
 	}
 	if len(report.Drills) != len(want) {
 		t.Fatalf("%d drills", len(report.Drills))
 	}
 	for _, d := range report.Drills {
-		if len(d.Stages) != 4 {
+		if len(d.Stages) != len(want[d.Label]) {
 			t.Fatalf("%s: %d stages", d.Label, len(d.Stages))
+		}
+		if strings.HasSuffix(d.Label, "with overlap") {
+			// It is the pairing with Go on both sides: Go ignores the policy order.
+			for _, c := range d.Stages[3].Cells {
+				group := "SecP384r1MLKEM1024"
+				if c.Client == compile.Go && c.Server == compile.Go {
+					group = "X25519MLKEM768"
+				}
+				if c.Group != group {
+					t.Errorf("%s, client %s, server %s: %s, want %s", d.Label, c.Client, c.Server, c.Group, group)
+				}
+			}
 		}
 		for i, s := range d.Stages {
 			if s.Tally != want[d.Label][i] {
@@ -108,6 +130,8 @@ func TestDrillUsage(t *testing.T) {
 		{"drill", "--from", baseline, "--from", baseline, "--to", withdrawn},
 		{"drill", "--from", baseline, "--to", withdrawn, "--repeat", "0"},
 		{"drill", "--from", baseline, "--to", withdrawn, "extra"},
+		{"drill", "--overlap", overlap, "--from", baseline, "--to", withdrawn},
+		{"drill", "--from", baseline, "--overlap", overlap, "--overlap", overlap, "--to", withdrawn},
 	} {
 		if code, _, _ := runWithNode(t, "", args...); code != 2 {
 			t.Errorf("%q: exit %d, want 2", args, code)
